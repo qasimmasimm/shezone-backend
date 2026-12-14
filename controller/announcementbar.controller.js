@@ -5,8 +5,8 @@ class AnnouncementBarController {
   async CreateAnnouncementBar(req, res) {
     try {
       const { text, link } = req.body;
-      if (!text || !link) {
-        return res.status(400).json({ message: "Text and link are required" });
+      if (!text) {
+        return res.status(400).json({ message: "Text is required" });
       }
       const announcementBar = await announcementBarSchema.create({
         text,

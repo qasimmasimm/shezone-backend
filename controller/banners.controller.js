@@ -1,4 +1,3 @@
-
 const Banner = require("../models/banners.model");
 const sharp = require("sharp");
 const fs = require("fs/promises");
@@ -58,7 +57,6 @@ const validateImage = async (file) => {
 
 class BannerController {
 
-  // CREATE BANNER
   async Create(req, res) {
     const desktopImage = req.files?.desktopImage?.[0];
     const mobileImage = req.files?.mobileImage?.[0];
@@ -114,8 +112,6 @@ class BannerController {
       });
     }
   }
-
-  // GET ALL BANNERS
   async GetAll(req, res) {
     try {
       const banners = await Banner.find().sort({ createdAt: -1 });
@@ -135,7 +131,6 @@ class BannerController {
     }
   }
 
-  // GET SINGLE BANNER
   async Get(req, res) {
     try {
       const { id } = req.params;
@@ -164,7 +159,6 @@ class BannerController {
     }
   }
 
-  // UPDATE BANNER
   async Edit(req, res) {
     const desktopImage = req.files?.desktopImage?.[0];
     const mobileImage = req.files?.mobileImage?.[0];
@@ -188,8 +182,6 @@ class BannerController {
           message: "Banner not found",
         });
       }
-
-      // Validate newly uploaded images
       if (desktopImage) {
         await validateImage(desktopImage);
       }
@@ -197,23 +189,17 @@ class BannerController {
       if (mobileImage) {
         await validateImage(mobileImage);
       }
-
-      // Save old image paths
       const oldImages = [];
 
-      // Replace desktop image if uploaded
       if (desktopImage) {
         oldImages.push(banner.desktopImage);
         banner.desktopImage = desktopImage.path;
       }
 
-      // Replace mobile image if uploaded
       if (mobileImage) {
         oldImages.push(banner.mobileImage);
         banner.mobileImage = mobileImage.path;
       }
-
-      // Update text fields
       if (link !== undefined) {
         banner.link = link;
       }
@@ -224,7 +210,6 @@ class BannerController {
 
       await banner.save();
 
-      // Remove old images after successful update
       await removeImages(oldImages);
 
       return res.status(200).json({
@@ -252,7 +237,6 @@ class BannerController {
     }
   }
 
-  // DELETE BANNER
   async Delete(req, res) {
     try {
       const { id } = req.params;

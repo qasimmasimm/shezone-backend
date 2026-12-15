@@ -10,7 +10,7 @@ class AnnouncementBarController {
       }
       const announcementBar = await announcementBarSchema.create({
         text,
-        link:link || "/",
+        link:link || "/shop",
       });
       await announcementBar.save();
       if (!announcementBar) {
